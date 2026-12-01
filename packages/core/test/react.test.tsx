@@ -147,4 +147,11 @@ describe('AvatarPicker', () => {
     click(part(el, 'save'));
     expect(onSave).toHaveBeenCalledWith('v1:maya');
   });
+
+  it('starts on text that looks like a saved value but is not one', () => {
+    const onSave = vi.fn();
+    const el = render(<AvatarPicker defaultValue="v1:100%" onSave={onSave} />);
+    click(part(el, 'save'));
+    expect(onSave).toHaveBeenCalledWith('v1:v1%3A100%25');
+  });
 });

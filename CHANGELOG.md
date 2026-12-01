@@ -4,6 +4,10 @@ The _Unreleased_ section lists changes merged for the next release. Once it ship
 
 ## Unreleased
 
+### Fixed
+
+- `glyph-avatar`: text that starts with `v1:` but holds a broken `%` escape, like `v1:100%`, no longer throws in `parseSpec`, `createAvatar` or the picker. It is drawn as plain text.
+
 ## 0.1.0
 
 ### Added
