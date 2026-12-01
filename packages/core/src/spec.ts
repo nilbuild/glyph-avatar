@@ -24,6 +24,14 @@ export function stringifySpec(spec: AvatarSpec): string {
   return PREFIX + parts.join(':');
 }
 
+function decode(part: string): string | null {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return null;
+  }
+}
+
 export function parseSpec(value: string): AvatarSpec | null {
   if (!value.startsWith(PREFIX)) {
     return null;
@@ -32,9 +40,14 @@ export function parseSpec(value: string): AvatarSpec | null {
   if (!seed) {
     return null;
   }
-  const spec: AvatarSpec = { seed: decodeURIComponent(seed) };
-  if (colorSeed) {
-    spec.colorSeed = decodeURIComponent(colorSeed);
+  const decodedSeed = decode(seed);
+  const decodedColorSeed = colorSeed ? decode(colorSeed) : '';
+  if (decodedSeed === null || decodedColorSeed === null) {
+    return null;
+  }
+  const spec: AvatarSpec = { seed: decodedSeed };
+  if (decodedColorSeed) {
+    spec.colorSeed = decodedColorSeed;
   }
   if (background && BACKGROUNDS.includes(background as Background)) {
     spec.background = background as Background;

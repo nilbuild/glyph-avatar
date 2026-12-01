@@ -17,6 +17,14 @@ describe('specs', () => {
     expect(parseSpec('user_123')).toBeNull();
   });
 
+  it('treats a v1 string with a broken escape as plain text instead of throwing', () => {
+    for (const value of ['v1:100%', 'v1:%E0%A4%A', 'v1:maya:50%']) {
+      expect(parseSpec(value)).toBeNull();
+      expect(toSpec(value)).toEqual({ seed: value });
+      expect(createAvatar(value)).toBe(createAvatar({ seed: value }));
+    }
+  });
+
   it('renders a plain seed and its spec string identically', () => {
     expect(createAvatar('v1:user_123')).toBe(createAvatar('user_123'));
   });
